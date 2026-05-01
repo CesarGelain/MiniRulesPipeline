@@ -23,7 +23,7 @@ public sealed class PipelineBuilder<TIn, TOut>
         {
             var typed = (TOut)input;
             var result = await step.ExecuteAsync(typed, ct);
-            return (result!, step.StepName, string.Empty);
+            return (result.Context!, step.StepName, result.Notes);
         });
 
         return this;
