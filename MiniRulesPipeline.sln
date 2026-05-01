@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{5723AA7C-5A72-4DFB-98AD-4C0EDFFB9BAD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniRulesPipeline.Api", "src\MiniRulesPipeline.Api\MiniRulesPipeline.Api.csproj", "{64973B26-29EB-4305-8184-B743BC0BDACA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniRulesPipeline.Pipeline", "src\MiniRulesPipeline.Pipeline\MiniRulesPipeline.Pipeline.csproj", "{0B483C42-E53D-4A46-8154-840DEB0017B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniRulesPipeline.Domain", "src\MiniRulesPipeline.Domain\MiniRulesPipeline.Domain.csproj", "{5A0FD801-4C93-497E-A881-03A60E59B843}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{604CDC6F-0621-48B5-9660-344F422F9B8A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MiniRulesPipeline.Tests", "tests\MiniRulesPipeline.Tests\MiniRulesPipeline.Tests.csproj", "{EEF306B9-79F0-42A6-8D7B-88DF2EEA0205}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{64973B26-29EB-4305-8184-B743BC0BDACA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{64973B26-29EB-4305-8184-B743BC0BDACA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{64973B26-29EB-4305-8184-B743BC0BDACA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{64973B26-29EB-4305-8184-B743BC0BDACA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B483C42-E53D-4A46-8154-840DEB0017B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B483C42-E53D-4A46-8154-840DEB0017B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B483C42-E53D-4A46-8154-840DEB0017B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B483C42-E53D-4A46-8154-840DEB0017B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A0FD801-4C93-497E-A881-03A60E59B843}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A0FD801-4C93-497E-A881-03A60E59B843}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A0FD801-4C93-497E-A881-03A60E59B843}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A0FD801-4C93-497E-A881-03A60E59B843}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEF306B9-79F0-42A6-8D7B-88DF2EEA0205}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEF306B9-79F0-42A6-8D7B-88DF2EEA0205}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEF306B9-79F0-42A6-8D7B-88DF2EEA0205}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEF306B9-79F0-42A6-8D7B-88DF2EEA0205}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{64973B26-29EB-4305-8184-B743BC0BDACA} = {5723AA7C-5A72-4DFB-98AD-4C0EDFFB9BAD}
+		{0B483C42-E53D-4A46-8154-840DEB0017B1} = {5723AA7C-5A72-4DFB-98AD-4C0EDFFB9BAD}
+		{5A0FD801-4C93-497E-A881-03A60E59B843} = {5723AA7C-5A72-4DFB-98AD-4C0EDFFB9BAD}
+		{EEF306B9-79F0-42A6-8D7B-88DF2EEA0205} = {604CDC6F-0621-48B5-9660-344F422F9B8A}
+	EndGlobalSection
+EndGlobal

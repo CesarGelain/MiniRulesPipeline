@@ -1,0 +1,6 @@
+@MiniRulesPipeline.Api_HostAddress = http://localhost:5063
+
+GET {{MiniRulesPipeline.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
