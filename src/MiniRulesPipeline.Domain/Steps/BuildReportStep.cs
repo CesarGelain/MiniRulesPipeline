@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 using MiniRulesPipeline.Domain.Context;
 using MiniRulesPipeline.Pipeline.Abstractions;
@@ -18,7 +19,12 @@ public sealed class BuildReportStep : IPipelineStep<VehicleContext, VehicleConte
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        using var scope = _logger.BeginScope(new { StepName, Vin = input.Estimate.Vin.Value });
+        using var scope = _logger.BeginScope(new Dictionary<string, object>
+        {
+            ["StepName"] = StepName,
+            ["Vin"] = input.Estimate.Vin.Value,
+            ["CorrelationId"] = Activity.Current?.TraceId.ToString() ?? Guid.NewGuid().ToString("N")
+        });
 
         var notes = "report built";
         _logger.LogInformation("{Notes} — {Count} calibrations", notes, input.FinalCalibrations.Count);

@@ -22,6 +22,7 @@ public static class DomainServiceExtensions
         services.AddTransient<MatchRulesStep>();
         services.AddTransient<ApplyExclusionsStep>();
         services.AddTransient<BuildReportStep>();
+        services.AddTransient<FilterWindshieldOnlyStep>();
 
         return services;
     }

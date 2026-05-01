@@ -27,4 +27,24 @@ public static class PipelineServiceExtensions
 
         return services;
     }
+
+    // Separate pipeline reusing NormalizeInputStep and MatchRulesStep,
+    // then applying FilterWindshieldOnlyStep instead of exclusions/build.
+    // Keyed services (.NET 8) allow injection by name without a wrapper interface.
+    public static IServiceCollection AddAutoGlassPipeline(this IServiceCollection services)
+    {
+        services.AddKeyedTransient<IPipeline<VehicleContext, VehicleContext>>("autoglass",
+            (sp, _) =>
+            {
+                var loggerFactory = sp.GetRequiredService<ILoggerFactory>();
+
+                return new PipelineBuilder<VehicleContext, VehicleContext>(loggerFactory)
+                    .AddStep(sp.GetRequiredService<NormalizeInputStep>())
+                    .AddStep(sp.GetRequiredService<MatchRulesStep>())
+                    .AddStep(sp.GetRequiredService<FilterWindshieldOnlyStep>())
+                    .Build();
+            });
+
+        return services;
+    }
 }

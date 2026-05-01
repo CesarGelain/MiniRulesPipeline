@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 using MiniRulesPipeline.Domain.Aggregates.VehicleEstimate;
 using MiniRulesPipeline.Domain.Context;
@@ -19,7 +20,12 @@ public sealed class NormalizeInputStep : IPipelineStep<VehicleContext, VehicleCo
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        using var scope = _logger.BeginScope(new { StepName, Vin = input.Estimate.Vin.Value });
+        using var scope = _logger.BeginScope(new Dictionary<string, object>
+        {
+            ["StepName"] = StepName,
+            ["Vin"] = input.Estimate.Vin.Value,
+            ["CorrelationId"] = Activity.Current?.TraceId.ToString() ?? Guid.NewGuid().ToString("N")
+        });
 
         var original = input.Estimate.Lines;
         var normalized = original

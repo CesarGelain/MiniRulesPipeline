@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 using MiniRulesPipeline.Domain.Context;
 using MiniRulesPipeline.Domain.Repositories;
@@ -27,7 +28,12 @@ public sealed class MatchRulesStep : IPipelineStep<VehicleContext, VehicleContex
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        using var scope = _logger.BeginScope(new { StepName, Vin = input.Estimate.Vin.Value });
+        using var scope = _logger.BeginScope(new Dictionary<string, object>
+        {
+            ["StepName"] = StepName,
+            ["Vin"] = input.Estimate.Vin.Value,
+            ["CorrelationId"] = Activity.Current?.TraceId.ToString() ?? Guid.NewGuid().ToString("N")
+        });
 
         var rules = _ruleRepository.GetAll();
         var headers = input.Estimate.Headers;
