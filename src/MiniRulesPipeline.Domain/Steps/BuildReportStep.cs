@@ -20,8 +20,8 @@ public sealed class BuildReportStep : IPipelineStep<VehicleContext, VehicleConte
 
         using var scope = _logger.BeginScope(new { StepName, Vin = input.Estimate.Vin.Value });
 
-        var notes = $"report built with {input.FinalCalibrations.Count} calibrations";
-        _logger.LogInformation("{Notes}", notes);
+        var notes = "report built";
+        _logger.LogInformation("{Notes} — {Count} calibrations", notes, input.FinalCalibrations.Count);
 
         return Task.FromResult(new StepExecutionResult<VehicleContext>(input, notes));
     }
